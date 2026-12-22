@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="neutral">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventário Incrível</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter e JetBrains Mono para valores numéricos/logs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       SISTEMA DE TEMAS DINÂMICOS (CSS Custom Properties)
+       Padrão: Dark Mode com 5 presets + suporte a temas customizados
+       ============================================================ */
+    :root,
+    html[data-theme="neutral"] {
+      --bg-app: #0f1115;
+      --bg-surface: #171a21;
+      --bg-elevated: #1f242d;
+      --bg-hover: #272d38;
+      --border-subtle: #2b313e;
+      --border-strong: #3d4657;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-text: #93c5fd;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --radius: 12px;
+    }
+
+    html[data-theme="fantasy"] {
+      --bg-app: #14100c;
+      --bg-surface: #1e1812;
+      --bg-elevated: #282018;
+      --bg-hover: #34291e;
+      --border-subtle: #3d3022;
+      --border-strong: #57432d;
+      --text-primary: #f5ebd9;
+      --text-secondary: #c2ae92;
+      --text-muted: #8c785c;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: rgba(217, 119, 6, 0.18);
+      --accent-text: #fcd34d;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.18);
+      --warn: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --ok: #65a30d;
+      --ok-soft: rgba(101, 163, 13, 0.18);
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    html[data-theme="cyberpunk"] {
+      --bg-app: #08080c;
+      --bg-surface: #101018;
+      --bg-elevated: #171724;
+      --bg-hover: #212133;
+      --border-subtle: #26263d;
+      --border-strong: #3b3b5e;
+      --text-primary: #eefaff;
+      --text-secondary: #98a6c4;
+      --text-muted: #5c6784;
+      --accent: #06b6d4;
+      --accent-hover: #0891b2;
+      --accent-soft: rgba(6, 182, 212, 0.16);
+      --accent-text: #67e8f9;
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.18);
+      --warn: #facc15;
+      --warn-soft: rgba(250, 204, 21, 0.16);
+      --ok: #22d3ee;
+      --ok-soft: rgba(34, 211, 238, 0.16);
+      --shadow-card: 0 0 22px rgba(6, 182, 212, 0.08), 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    html[data-theme="horror"] {
+      --bg-app: #0e100f;
+      --bg-surface: #151816;
+      --bg-elevated: #1d211e;
+      --bg-hover: #262c28;
+      --border-subtle: #2c332e;
+      --border-strong: #3e4741;
+      --text-primary: #e4e2d8;
+      --text-secondary: #9ba094;
+      --text-muted: #697065;
+      --accent: #6b8e78;
+      --accent-hover: #567562;
+      --accent-soft: rgba(107, 142, 120, 0.18);
+      --accent-text: #a7c7b3;
+      --danger: #b94a48;
+      --danger-soft: rgba(185, 74, 72, 0.18);
+      --warn: #b5944a;
+      --warn-soft: rgba(181, 148, 74, 0.18);
+      --ok: #6b8e78;
+      --ok-soft: rgba(107, 142, 120, 0.18);
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="scifi"] {
+      --bg-app: #070d18;
+      --bg-surface: #0d1626;
+      --bg-elevated: #132036;
+      --bg-hover: #1b2c47;
+      --border-subtle: #223554;
+      --border-strong: #324c75;
+      --text-primary: #f0f6ff;
+      --text-secondary: #93abc9;
+      --text-muted: #5b7394;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-text: #7dd3fc;
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.16);
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      margin: 0;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+    }
+
+    .elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: calc(var(--radius) - 2px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-ghost {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+    .btn-danger:hover {
+      background-color: var(--danger);
+      color: #fff;
+    }
+
+    .input-field {
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-field::placeholder { color: var(--text-muted); }
+    .input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .tabs-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .tabs-scroll::-webkit-scrollbar { height: 5px; }
+    .tabs-scroll::-webkit-scrollbar-thumb {
+      background-color: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    .modal-backdrop {
+      background-color: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideIn 0.2s ease-out; }
+
+    .log-drawer {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .log-drawer.closed { transform: translateX(100%); }
+
+    html[data-theme="cyberpunk"] .accent-glow {
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.28);
+    }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: var(--border-strong);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-500/30">
+
+  <!-- ==================== CABEÇALHO SUPERIOR ==================== -->
+  <header class="sticky top-0 z-30 border-b" style="background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent); backdrop-filter: blur(10px); border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Marca / Título -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 accent-glow" style="background-color: var(--accent-soft); border: 1px solid var(--accent);">
+          🎒
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Inventário Incrível</h1>
+          <p class="text-xs truncate" style="color: var(--text-muted);">Organizador universal para mesas e campanhas</p>
+        </div>
+      </div>
+
+      <!-- Controles Globais -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Seletor de Tema + Botão Criar Tema -->
+        <div class="flex items-center gap-1 elevated px-2 py-1">
+          <span class="text-xs hidden sm:inline mr-1" style="color: var(--text-muted);">Tema</span>
+          <select id="themeSelect" class="bg-transparent text-xs sm:text-sm font-medium outline-none cursor-pointer pr-1 max-w-[160px]" style="color: var(--text-primary);" aria-label="Selecionar tema visual">
+            <!-- Preenchido via JS (presets + customizados) -->
+          </select>
+          <button id="openThemeModalBtn" class="px-2 py-1 text-xs font-semibold rounded-lg transition-colors" style="background-color: var(--accent-soft); color: var(--accent-text);" title="Criar ou gerenciar temas customizados">
+            + Criar Tema
+          </button>
+        </div>
+
+        <!-- Botão Som / Mudo -->
+        <button id="soundToggleBtn" class="btn-ghost p-2 text-sm flex items-center justify-center" title="Alternar efeitos sonoros" aria-label="Alternar efeitos sonoros">
+          <span id="soundIcon">🔊</span>
+        </button>
+
+        <!-- Copiar Resumo (Markdown) -->
+        <button id="copySummaryBtn" class="btn-ghost px-2.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-1.5" title="Copiar resumo para Discord ou Foundry">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span class="hidden md:inline">Resumo</span>
+        </button>
+
+        <!-- Exportar JSON -->
+        <button id="exportJsonBtn" class="btn-ghost px-2.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-1.5" title="Exportar dados em JSON">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+          <span class="hidden md:inline">Exportar</span>
+        </button>
+
+        <!-- Importar JSON -->
+        <label class="btn-ghost px-2.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer" title="Importar backup JSON">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12"/></svg>
+          <span class="hidden md:inline">Importar</span>
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+
+        <!-- Abrir Gaveta de Log -->
+        <button id="openLogBtn" class="btn-primary px-3 py-2 text-xs sm:text-sm font-medium flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Log</span>
+          <span id="logCountBadge" class="font-mono-num text-[11px] px-1.5 py-0.5 rounded-full bg-black/25">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+    <!-- ===== 1. PAINEL DE MOEDAS GLOBAL (Retrátil) ===== -->
+    <section class="surface overflow-hidden">
+      <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none" id="coinsToggleHeader" style="border-bottom: 1px solid var(--border-subtle);">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-lg">💰</span>
+          <h2 class="text-sm sm:text-base font-semibold">Carteira &amp; Moedas</h2>
+          <span id="totalWealthBadge" class="font-mono-num text-xs px-2 py-0.5 rounded-full hidden sm:inline-block" style="background-color: var(--accent-soft); color: var(--accent-text);">
+            Patrimônio: 0
+          </span>
+        </div>
+        <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+          <select id="coinPresetSelect" class="input-field text-xs py-1 px-2" aria-label="Aplicar preset de moedas">
+            <option value="">Presets...</option>
+            <option value="medieval">Medieval (PO / PP / PC)</option>
+            <option value="darksun">Dark Sun (Cerâmica)</option>
+            <option value="cyberpunk">Cyberpunk (Eddies)</option>
+            <option value="modern">Moderno (R$ / USD)</option>
+            <option value="scifi">Sci-Fi (Créditos)</option>
+            <option value="empty">Limpar moedas</option>
+          </select>
+          <button id="addCoinBtn" class="btn-ghost text-xs font-medium px-2.5 py-1.5 flex items-center gap-1">
+            <span>+ Moeda</span>
+          </button>
+          <button id="collapseCoinsBtn" class="btn-ghost p-1.5 text-xs" title="Recolher/Expandir moedas" aria-label="Recolher moedas">
+            <span id="coinsChevron">▾</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="coinsPanelBody" class="p-4">
+        <div id="coinsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+          <!-- Renderizado via JS -->
+        </div>
+        <div id="coinsEmptyState" class="hidden text-center py-4 text-sm" style="color: var(--text-muted);">
+          Nenhuma moeda cadastrada. Clique em <strong>+ Moeda</strong> ou escolha um preset acima.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. ABAS / CONTÊINERES DINÂMICOS ===== -->
+    <section class="flex items-center gap-2">
+      <div id="containerTabs" class="flex-1 flex items-center gap-2 overflow-x-auto tabs-scroll pb-1">
+        <!-- Abas renderizadas via JS -->
+      </div>
+      <button id="addContainerBtn" class="btn-primary px-3 py-2 text-sm font-semibold shrink-0 flex items-center gap-1" title="Adicionar nova aba/contêiner">
+        <span>+</span>
+        <span class="hidden sm:inline">Nova Aba</span>
+      </button>
+    </section>
+
+    <!-- ===== 3. PAINEL DA ABA ATIVA ===== -->
+    <section class="surface p-4 sm:p-5 space-y-5">
+      <!-- Cabeçalho do Contêiner Ativo -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4" style="border-bottom: 1px solid var(--border-subtle);">
+        <div class="flex items-start gap-3 min-w-0">
+          <div id="activeContainerIcon" class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0 elevated">
+            🧰
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="activeContainerName" class="text-lg sm:text-xl font-bold truncate">Inventário Compartilhado</h2>
+              <span id="activeContainerModeBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-text);">
+                Sem limite de carga
+              </span>
+            </div>
+            <p id="activeContainerStats" class="text-xs mt-1 font-mono-num" style="color: var(--text-muted);">
+              0 itens distintos • 0 unidades
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="editContainerBtn" class="btn-ghost px-3 py-2 text-xs sm:text-sm font-medium flex items-center gap-1.5">
+            ⚙️ <span>Configurar Aba</span>
+          </button>
+          <button id="addItemBtn" class="btn-primary px-4 py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 accent-glow">
+            <span>+ Novo Item</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Carga -->
+      <div id="weightBarWrapper" class="hidden elevated p-3.5 space-y-2">
+        <div class="flex items-center justify-between text-xs sm:text-sm">
+          <span class="font-medium flex items-center gap-1.5">
+            <span>⚖️</span>
+            <span>Capacidade de Carga</span>
+          </span>
+          <span id="weightText" class="font-mono-num font-semibold">0 / 50 kg (0%)</span>
+        </div>
+        <div class="w-full h-3 rounded-full overflow-hidden" style="background-color: var(--bg-app); border: 1px solid var(--border-subtle);">
+          <div id="weightBarFill" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--ok);"></div>
+        </div>
+        <p id="weightWarning" class="hidden text-xs font-medium" style="color: var(--danger);">
+          ⚠️ Atenção: Este contêiner está em sobrecarga!
+        </p>
+      </div>
+
+      <!-- Busca & Filtros por Tag -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <input id="searchInput" type="text" class="input-field w-full pl-9 text-sm" placeholder="Buscar item por nome ou descrição..." />
+          </div>
+          <select id="sortSelect" class="input-field text-sm sm:w-48" aria-label="Ordenar itens">
+            <option value="recent">Mais recentes</option>
+            <option value="name">Nome (A–Z)</option>
+            <option value="qty">Maior quantidade</option>
+            <option value="weight">Maior peso total</option>
+          </select>
+          <button id="manageTagsBtn" class="btn-ghost px-3 py-2 text-xs sm:text-sm font-medium shrink-0">
+            🏷️ Tags
+          </button>
+        </div>
+
+        <div id="tagFilterBar" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- Lista de Itens -->
+      <div id="itemsList" class="space-y-2.5"></div>
+
+      <!-- Estado Vazio -->
+      <div id="itemsEmptyState" class="hidden py-12 text-center space-y-3">
+        <div class="text-4xl opacity-60">📭</div>
+        <div>
+          <p class="font-medium text-sm sm:text-base">Nenhum item encontrado</p>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">Adicione um novo item ou limpe os filtros de busca e tags.</p>
+        </div>
+        <button id="emptyAddItemBtn" class="btn-primary px-4 py-2 text-sm font-medium">
+          + Adicionar primeiro item
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== GAVETA LATERAL: LOG DE ALTERAÇÕES ==================== -->
+  <div id="logBackdrop" class="fixed inset-0 z-40 modal-backdrop hidden"></div>
+  <aside id="logDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md flex flex-col log-drawer closed border-l" style="background-color: var(--bg-surface); border-color: var(--border-subtle); box-shadow: -8px 0 30px rgba(0,0,0,0.45);">
+    <div class="p-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle);">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">📜</span>
+        <h2 class="font-bold text-base">Log de Alterações</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="clearLogBtn" class="btn-danger px-2.5 py-1.5 text-xs font-medium">Limpar</button>
+        <button id="closeLogBtn" class="btn-ghost p-1.5 text-sm" aria-label="Fechar log">✕</button>
+      </div>
+    </div>
+
+    <div class="p-3 border-b flex gap-2" style="border-color: var(--border-subtle);">
+      <input id="logSearchInput" type="text" class="input-field flex-1 text-xs" placeholder="Filtrar histórico..." />
+      <select id="logTypeFilter" class="input-field text-xs">
+        <option value="all">Todos</option>
+        <option value="item">Itens</option>
+        <option value="coin">Moedas</option>
+        <option value="container">Abas</option>
+        <option value="theme">Temas</option>
+        <option value="system">Sistema</option>
+      </select>
+    </div>
+
+    <div id="logList" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-2"></div>
+  </aside>
+
+  <!-- ==================== MODAL: CRIAR / GERENCIAR TEMAS ==================== -->
+  <div id="themeModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-3">
+    <div class="surface w-full max-w-2xl max-h-[92vh] overflow-y-auto custom-scroll animate-in">
+      <div class="px-5 py-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle);">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg">🎨 Criador de Temas Customizados</h3>
+          <p class="text-xs" style="color: var(--text-muted);">Crie, edite e visualize temas em tempo real</p>
+        </div>
+        <button type="button" data-close-modal="themeModal" class="btn-ghost p-1.5 text-sm">✕</button>
+      </div>
+
+      <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Formulário de Tema -->
+        <form id="themeForm" class="space-y-3.5">
+          <input type="hidden" id="customThemeIdInput" />
+
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Nome do tema *</label>
+            <input id="customThemeNameInput" type="text" required class="input-field w-full text-sm" placeholder="Ex.: Dark Sun, Vampiro, Velho Oeste..." />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="elevated p-2 flex items-center justify-between gap-2 cursor-pointer">
+              <span class="text-xs">Fundo</span>
+              <input id="themeBgApp" type="color" value="#12100e" class="w-8 h-7 rounded cursor-pointer bg-transparent border-0 p-0" />
+            </label>
+            <label class="elevated p-2 flex items-center justify-between gap-2 cursor-pointer">
+              <span class="text-xs">Superfície</span>
+              <input id="themeBgSurface" type="color" value="#1c1815" class="w-8 h-7 rounded cursor-pointer bg-transparent border-0 p-0" />
+            </label>
+            <label class="elevated p-2 flex items-center justify-between gap-2 cursor-pointer">
+              <span class="text-xs">Borda</span>
+              <input id="themeBorder" type="color" value="#382f28" class="w-8 h-7 rounded cursor-pointer bg-transparent border-0 p-0" />
+            </label>
+            <label class="elevated p-2 flex items-center justify-between gap-2 cursor-pointer">
+              <span class="text-xs">Texto</span>
+              <input id="themeText" type="color" value="#f4ede4" class="w-8 h-7 rounded cursor-pointer bg-transparent border-0 p-0" />
+            </label>
+            <label class="elevated p-2 flex items-center justify-between gap-2 cursor-pointer">
+              <span class="text-xs">Destaque 1</span>
+              <input id="themeAccent" type="color" value="#d97706" class="w-8 h-7 rounded cursor-pointer bg-transparent border-0 p-0" />
+            </label>
+            <label class="elevated p-2 flex items-center justify-between gap-2 cursor-pointer">
+              <span class="text-xs">Destaque 2</span>
+              <input id="themeAccentText" type="color" value="#fcd34d" class="w-8 h-7 rounded cursor-pointer bg-transparent border-0 p-0" />
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button type="button" id="resetThemeFormBtn" class="btn-ghost px-3 py-1.5 text-xs">Limpar</button>
+            <button type="submit" class="btn-primary px-4 py-2 text-sm font-semibold">Salvar e Aplicar</button>
+          </div>
+        </form>
+
+        <!-- Pré-visualização & Lista de Temas Salvos -->
+        <div class="space-y-4">
+          <div>
+            <span class="text-xs font-medium block mb-2" style="color: var(--text-secondary);">Pré-visualização ao vivo</span>
+            <div id="themePreviewBox" class="rounded-xl p-3.5 border space-y-2.5 transition-all">
+              <div class="flex items-center justify-between">
+                <span id="prevTitle" class="text-sm font-bold">Inventário Incrível</span>
+                <span id="prevBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full">12 itens</span>
+              </div>
+              <div id="prevCard" class="rounded-lg p-2.5 border text-xs">
+                <div class="font-semibold">Adaga de Obsidiana</div>
+                <div id="prevMuted" class="mt-0.5">Arma leve • Tag exemplo</div>
+              </div>
+              <div class="flex gap-2">
+                <span id="prevBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg text-white">+ Novo Item</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-xs font-medium block" style="color: var(--text-secondary);">Seus temas salvos</span>
+            <div id="customThemesList" class="space-y-1.5 max-h-40 overflow-y-auto custom-scroll"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ITEM (CRIAR / EDITAR) ==================== -->
+  <div id="itemModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-3">
+    <div class="surface w-full max-w-lg max-h-[92vh] overflow-y-auto custom-scroll animate-in">
+      <div class="px-5 py-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle);">
+        <h3 id="itemModalTitle" class="font-bold text-base sm:text-lg">Novo Item</h3>
+        <button type="button" data-close-modal="itemModal" class="btn-ghost p-1.5 text-sm">✕</button>
+      </div>
+      <form id="itemForm" class="p-5 space-y-4">
+        <input type="hidden" id="itemIdInput" />
+
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Nome do item *</label>
+          <input id="itemNameInput" type="text" required class="input-field w-full text-sm" placeholder="Ex.: Poção de Cura, Cartão de Acesso, Corda..." />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Quantidade *</label>
+            <input id="itemQtyInput" type="number" min="0" step="1" required value="1" class="input-field w-full text-sm font-mono-num" />
+          </div>
+          <div id="itemWeightField">
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Peso unitário (<span id="itemWeightUnitLabel">kg</span>)</label>
+            <input id="itemWeightInput" type="number" min="0" step="0.01" value="0" class="input-field w-full text-sm font-mono-num" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Descrição / Notas</label>
+          <textarea id="itemDescInput" rows="3" class="input-field w-full text-sm resize-y" placeholder="Detalhes, efeitos, origem ou observações..."></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium" style="color: var(--text-secondary);">Tags (opcional)</label>
+            <span class="text-[11px]" style="color: var(--text-muted);">Clique para marcar/desmarcar</span>
+          </div>
+          <div id="itemModalTagsList" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex items-center gap-2 pt-1">
+            <input id="quickTagName" type="text" class="input-field flex-1 text-xs" placeholder="Criar nova tag (ex.: Equipado, Ana, Quest)..." />
+            <input id="quickTagColor" type="color" value="#3b82f6" class="w-9 h-8 rounded-lg cursor-pointer bg-transparent border-0 p-0" title="Cor da tag" />
+            <button type="button" id="quickAddTagBtn" class="btn-ghost px-3 py-1.5 text-xs font-medium shrink-0">+ Tag</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+          <button type="button" data-close-modal="itemModal" class="btn-ghost px-4 py-2 text-sm font-medium">Cancelar</button>
+          <button type="submit" class="btn-primary px-5 py-2 text-sm font-semibold">Salvar Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONTÊINER / ABA ==================== -->
+  <div id="containerModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-3">
+    <div class="surface w-full max-w-md max-h-[92vh] overflow-y-auto custom-scroll animate-in">
+      <div class="px-5 py-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle);">
+        <h3 id="containerModalTitle" class="font-bold text-base sm:text-lg">Nova Aba</h3>
+        <button type="button" data-close-modal="containerModal" class="btn-ghost p-1.5 text-sm">✕</button>
+      </div>
+      <form id="containerForm" class="p-5 space-y-4">
+        <input type="hidden" id="containerIdInput" />
+
+        <div class="flex gap-3">
+          <div class="w-20">
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Ícone</label>
+            <input id="containerIconInput" type="text" maxlength="4" value="📦" class="input-field w-full text-center text-xl" />
+          </div>
+          <div class="flex-1">
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Nome da aba *</label>
+            <input id="containerNameInput" type="text" required class="input-field w-full text-sm" placeholder="Ex.: Carroça, Base, Nave..." />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="emoji-pick btn-ghost px-2 py-1 text-base">🧰</button>
+          <button type="button" class="emoji-pick btn-ghost px-2 py-1 text-base">🎒</button>
+          <button type="button" class="emoji-pick btn-ghost px-2 py-1 text-base">🛒</button>
+          <button type="button" class="emoji-pick btn-ghost px-2 py-1 text-base">🐎</button>
+          <button type="button" class="emoji-pick btn-ghost px-2 py-1 text-base">🏰</button>
+          <button type="button" class="emoji-pick btn-ghost px-2 py-1 text-base">🚀</button>
+          <button type="button" class="emoji-pick btn-ghost px-2 py-1 text-base">🚗</button>
+          <button type="button" class="emoji-pick btn-ghost px-2 py-1 text-base">📦</button>
+        </div>
+
+        <div class="elevated p-3.5 space-y-3">
+          <label class="flex items-center justify-between cursor-pointer">
+            <div>
+              <span class="text-sm font-medium block">Controlar peso / carga</span>
+              <span class="text-xs" style="color: var(--text-muted);">Desligue para modo livre (Bag of Holding)</span>
+            </div>
+            <input id="containerUseWeightInput" type="checkbox" class="w-4 h-4 accent-blue-500 cursor-pointer" />
+          </label>
+
+          <div id="containerWeightOptions" class="grid grid-cols-2 gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
+            <div>
+              <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Capacidade máx.</label>
+              <input id="containerMaxWeightInput" type="number" min="0.1" step="0.1" value="50" class="input-field w-full text-sm font-mono-num" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Unidade</label>
+              <input id="containerWeightUnitInput" type="text" value="kg" placeholder="kg, lb, slots..." class="input-field w-full text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t" style="border-color: var(--border-subtle);">
+          <button type="button" id="deleteContainerBtn" class="btn-danger px-3 py-2 text-xs sm:text-sm font-medium hidden">Excluir Aba</button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" data-close-modal="containerModal" class="btn-ghost px-4 py-2 text-sm font-medium">Cancelar</button>
+            <button type="submit" class="btn-primary px-5 py-2 text-sm font-semibold">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MOEDA (COM ARQUÉTIPOS) ==================== -->
+  <div id="coinModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-3">
+    <div class="surface w-full max-w-lg max-h-[92vh] overflow-y-auto custom-scroll animate-in">
+      <div class="px-5 py-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle);">
+        <h3 id="coinModalTitle" class="font-bold text-base sm:text-lg">Nova Moeda</h3>
+        <button type="button" data-close-modal="coinModal" class="btn-ghost p-1.5 text-sm">✕</button>
+      </div>
+      <form id="coinForm" class="p-5 space-y-4">
+        <input type="hidden" id="coinIdInput" />
+
+        <!-- Seletor de Arquétipo de Moeda -->
+        <div class="elevated p-3 space-y-2">
+          <label class="block text-xs font-semibold" style="color: var(--accent-text);">🧭 Arquétipo de Moeda (referência rápida)</label>
+          <select id="coinArchetypeSelect" class="input-field w-full text-xs sm:text-sm">
+            <option value="">Personalizado / Livre...</option>
+            <option value="darksun">Dark Sun — Cacos de Cerâmica</option>
+            <option value="fantasy">Fantasia Clássica (Ouro / Prata / Cobre)</option>
+            <option value="cyberpunk">Cyberpunk / Créditos (Eddies)</option>
+            <option value="barter">Escambo / Bens (Ração, Munição, Sal)</option>
+            <option value="modern">Moderna / Fiat (Real, Dólar, Euro)</option>
+            <option value="horror">Horror / Investigação (Dinheiro vivo, Cheques)</option>
+            <option value="scifi">Sci-Fi / Unidades Galácticas</option>
+          </select>
+          <p id="coinArchetypeDesc" class="text-[11px] leading-relaxed hidden" style="color: var(--text-secondary);"></p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Nome *</label>
+            <input id="coinNameInput" type="text" required class="input-field w-full text-sm" placeholder="Ex.: Caco de Cerâmica, Ouro..." />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Sigla *</label>
+            <input id="coinSymbolInput" type="text" required maxlength="8" class="input-field w-full text-sm font-mono-num" placeholder="CC, PO, ₵..." />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Quantidade</label>
+            <input id="coinAmountInput" type="number" step="1" value="0" class="input-field w-full text-sm font-mono-num" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Valor unitário (base)</label>
+            <input id="coinValueInput" type="number" min="0" step="0.01" value="1" class="input-field w-full text-sm font-mono-num" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Nota de referência (opcional)</label>
+          <input id="coinNoteInput" type="text" class="input-field w-full text-xs" placeholder="Ex.: Peça inteira vale 10x mais que um fragmento..." />
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t" style="border-color: var(--border-subtle);">
+          <button type="button" id="deleteCoinBtn" class="btn-danger px-3 py-2 text-xs sm:text-sm font-medium hidden">Excluir</button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" data-close-modal="coinModal" class="btn-ghost px-4 py-2 text-sm font-medium">Cancelar</button>
+            <button type="submit" class="btn-primary px-5 py-2 text-sm font-semibold">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MOVER ITEM ==================== -->
+  <div id="moveItemModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-3">
+    <div class="surface w-full max-w-sm animate-in">
+      <div class="px-5 py-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle);">
+        <h3 class="font-bold text-base">Mover Item</h3>
+        <button type="button" data-close-modal="moveItemModal" class="btn-ghost p-1.5 text-sm">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-sm" style="color: var(--text-secondary);">
+          Mover <strong id="moveItemName" style="color: var(--text-primary);"></strong> para:
+        </p>
+        <select id="moveTargetSelect" class="input-field w-full text-sm"></select>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="moveItemModal" class="btn-ghost px-4 py-2 text-sm">Cancelar</button>
+          <button type="button" id="confirmMoveItemBtn" class="btn-primary px-4 py-2 text-sm font-semibold">Mover</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GERENCIAR TAGS ==================== -->
+  <div id="tagsModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-3">
+    <div class="surface w-full max-w-md max-h-[85vh] flex flex-col animate-in">
+      <div class="px-5 py-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle);">
+        <h3 class="font-bold text-base">Gerenciar Tags</h3>
+        <button type="button" data-close-modal="tagsModal" class="btn-ghost p-1.5 text-sm">✕</button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto custom-scroll">
+        <form id="createTagForm" class="flex items-center gap-2">
+          <input id="newTagNameInput" type="text" required class="input-field flex-1 text-sm" placeholder="Nova tag..." />
+          <input id="newTagColorInput" type="color" value="#3b82f6" class="w-10 h-9 rounded-lg cursor-pointer bg-transparent border-0 p-0" />
+          <button type="submit" class="btn-primary px-3 py-2 text-sm font-medium shrink-0">Adicionar</button>
+        </form>
+        <div id="manageTagsList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMAÇÃO CUSTOMIZADA ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-[60] modal-backdrop hidden items-center justify-center p-3">
+    <div class="surface w-full max-w-sm animate-in">
+      <div class="p-5 space-y-4">
+        <h3 id="confirmTitle" class="font-bold text-base">Confirmar ação</h3>
+        <p id="confirmMessage" class="text-sm" style="color: var(--text-secondary);"></p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="confirmCancelBtn" class="btn-ghost px-4 py-2 text-sm font-medium">Cancelar</button>
+          <button type="button" id="confirmOkBtn" class="btn-danger px-4 py-2 text-sm font-semibold">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 pointer-events-none w-[92%] max-w-sm"></div>
+
+  <!-- ==================== JAVASCRIPT DO APLICATIVO ==================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'inventario_incrivel_v1';
+
+      // Presets fixos de tema
+      const BUILTIN_THEMES = [
+        { id: 'neutral', name: 'Neutro / Minimalista' },
+        { id: 'fantasy', name: 'Fantasia Medieval' },
+        { id: 'cyberpunk', name: 'Cyberpunk / Noir' },
+        { id: 'horror', name: 'Horror / Investigação' },
+        { id: 'scifi', name: 'Sci-Fi Espacial' }
+      ];
+
+      // Arquétipos de moeda com referências para o jogador/narrador
+      const COIN_ARCHETYPES = {
+        darksun: {
+          name: 'Caco de Cerâmica',
+          symbol: 'CC',
+          value: 1,
+          note: 'Qualidade/tamanho dita o valor: fragmento (0.1), caco comum (1), peça inteira (10).',
+          desc: 'Em Dark Sun, o metal é raro e as moedas são feitas de cerâmica pintada e esmaltada. O valor acompanha o tamanho e a integridade física da peça: fragmentos valem menos, cacos médios são o padrão e peças inteiras valem muito mais.'
+        },
+        fantasy: {
+          name: 'Peça de Ouro',
+          symbol: 'PO',
+          value: 1,
+          note: 'Padrão clássico: 1 PO = 10 PP = 100 PC.',
+          desc: 'Sistema tradicional de fantasia medieval baseado em metais preciosos (Ouro, Prata e Cobre), geralmente na proporção decimal 1:10.'
+        },
+        cyberpunk: {
+          name: 'Eurodólar (Eddie)',
+          symbol: 'eb',
+          value: 1,
+          note: 'Crédito digital transferível via chip ou link.',
+          desc: 'Moeda eletrônica ou fichas de crédito comuns em cenários cyberpunk e distópicos. Geralmente não ocupa peso físico.'
+        },
+        barter: {
+          name: 'Ração / Munição',
+          symbol: 'UN',
+          value: 1,
+          note: 'Valor baseado em utilidade e escassez (sal, pele, balas, água).',
+          desc: 'Ideal para cenários pós-apocalípticos ou tribais onde o comércio é feito por troca direta de recursos essenciais.'
+        },
+        modern: {
+          name: 'Real',
+          symbol: 'R$',
+          value: 1,
+          note: 'Moeda fiduciária contemporânea (notas, moedas ou saldo bancário).',
+          desc: 'Perfeito para campanhas urbanas ou contemporâneas usando Real (R$), Dólar (USD) ou Euro (EUR).'
+        },
+        horror: {
+          name: 'Dinheiro Vivo',
+          symbol: '$',
+          value: 1,
+          note: 'Cédulas, cheques ou títulos ao portador.',
+          desc: 'Focado em mesas de investigação e horror clássico (ex.: anos 1920), onde portar grandes quantias ou cheques pode gerar pistas e atenção.'
+        },
+        scifi: {
+          name: 'Crédito Galáctico',
+          symbol: '₵',
+          value: 1,
+          note: 'Unidade padrão interestelar.',
+          desc: 'Moeda unificada para viagens espaciais, estações orbitais e comércio entre planetas.'
+        }
+      };
+
+      // ============================================================
+      // 1. ÁUDIO SUTIL (Web Audio API)
+      // ============================================================
+      let audioCtx = null;
+      function getAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        if (!state.settings.sound) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(340, now + 0.045);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            osc.start(now);
+            osc.stop(now + 0.05);
+          } else if (type === 'add') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.exponentialRampToValueAtTime(660, now + 0.09);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.12);
+          } else if (type === 'coin') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1180, now);
+            osc.frequency.setValueAtTime(1560, now + 0.04);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            osc.start(now);
+            osc.stop(now + 0.15);
+          } else if (type === 'delete') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.exponentialRampToValueAtTime(110, now + 0.11);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.12);
+          } else if (type === 'tab') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(390, now);
+            osc.frequency.exponentialRampToValueAtTime(470, now + 0.055);
+            gain.gain.setValueAtTime(0.035, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.start(now);
+            osc.stop(now + 0.06);
+          }
+        } catch (e) {}
+      }
+
+      // ============================================================
+      // 2. ESTADO CENTRALIZADO (Pronto para futuro módulo Foundry)
+      // ============================================================
+      function uid(prefix = 'id') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function createDefaultState() {
+        const defaultContainerId = 'cont_shared';
+        return {
+          version: 2,
+          settings: {
+            theme: 'neutral',
+            sound: true,
+            activeContainerId: defaultContainerId,
+            coinsExpanded: true
+          },
+          customThemes: [],
+          tags: [
+            { id: 'tag_arma', name: 'Arma', color: '#ef4444' },
+            { id: 'tag_pocao', name: 'Poção', color: '#10b981' },
+            { id: 'tag_chave', name: 'Chave', color: '#f59e0b' },
+            { id: 'tag_equipado', name: 'Equipado', color: '#3b82f6' },
+            { id: 'tag_quest', name: 'Quest', color: '#a855f7' }
+          ],
+          coins: [
+            { id: uid('coin'), name: 'Peças de Ouro', symbol: 'PO', amount: 150, value: 1, note: 'Moeda padrão de fantasia' },
+            { id: uid('coin'), name: 'Peças de Prata', symbol: 'PP', amount: 40, value: 0.1, note: '10 PP = 1 PO' }
+          ],
+          containers: [
+            {
+              id: defaultContainerId,
+              name: 'Inventário Compartilhado',
+              icon: '🧰',
+              useWeight: false,
+              maxWeight: 50,
+              weightUnit: 'kg',
+              items: [
+                {
+                  id: uid('item'),
+                  name: 'Corda de Cânhamo (15m)',
+                  quantity: 1,
+                  weight: 5,
+                  description: 'Corda resistente útil para escaladas e amarrações.',
+                  tagIds: [],
+                  createdAt: Date.now()
+                },
+                {
+                  id: uid('item'),
+                  name: 'Poção de Cura Menor',
+                  quantity: 3,
+                  weight: 0.5,
+                  description: 'Recupera vigor rapidamente em emergências.',
+                  tagIds: ['tag_pocao'],
+                  createdAt: Date.now() - 1000
+                }
+              ]
+            }
+          ],
+          logs: [
+            {
+              id: uid('log'),
+              timestamp: Date.now(),
+              type: 'system',
+              message: 'Inventário Incrível iniciado com a aba padrão.'
+            }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let selectedFilterTagIds = new Set();
+      let itemModalSelectedTags = new Set();
+      let movingItemId = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.containers) || parsed.containers.length === 0) {
+            return createDefaultState();
+          }
+          parsed.settings = Object.assign({ theme: 'neutral', sound: true, activeContainerId: parsed.containers[0].id, coinsExpanded: true }, parsed.settings);
+          parsed.customThemes = Array.isArray(parsed.customThemes) ? parsed.customThemes : [];
+          parsed.tags = Array.isArray(parsed.tags) ? parsed.tags : [];
+          parsed.coins = Array.isArray(parsed.coins) ? parsed.coins : [];
+          parsed.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+          if (!parsed.containers.some(c => c.id === parsed.settings.activeContainerId)) {
+            parsed.settings.activeContainerId = parsed.containers[0].id;
+          }
+          return parsed;
+        } catch (err) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Erro ao salvar no navegador (espaço cheio).', 'error');
+        }
+      }
+
+      function addLog(type, message) {
+        state.logs.unshift({
+          id: uid('log'),
+          timestamp: Date.now(),
+          type,
+          message
+        });
+        if (state.logs.length > 300) state.logs.pop();
+        renderLogBadge();
+      }
+
+      function getActiveContainer() {
+        return state.containers.find(c => c.id === state.settings.activeContainerId) || state.containers[0];
+      }
+
+      // ============================================================
+      // 3. UTILITÁRIOS
+      // ============================================================
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatTime(ts) {
+        const d = new Date(ts);
+        return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+
+      function formatNum(n) {
+        const num = Number(n) || 0;
+        return Number.isInteger(num) ? num.toString() : num.toFixed(2).replace(/\.?0+$/, '');
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        const colorVar = type === 'error' ? 'var(--danger)' : type === 'success' ? 'var(--ok)' : 'var(--accent)';
+        el.className = 'pointer-events-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium shadow-lg animate-in';
+        el.style.cssText = `background-color: var(--bg-elevated); color: var(--text-primary); border: 1px solid ${colorVar};`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2600);
+      }
+
+      let confirmCallback = null;
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        confirmCallback = onConfirm;
+        openModal('confirmModal');
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+        closeModal('confirmModal');
+        confirmCallback = null;
+      });
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        const cb = confirmCallback;
+        closeModal('confirmModal');
+        confirmCallback = null;
+        if (cb) cb();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['themeModal', 'itemModal', 'containerModal', 'coinModal', 'moveItemModal', 'tagsModal', 'confirmModal'].forEach(closeModal);
+          closeLogDrawer();
+        }
+      });
+
+      // ============================================================
+      // 4. TEMAS (Presets + Customizados em tempo real)
+      // ============================================================
+      function hexToRgba(hex, alpha) {
+        const clean = hex.replace('#', '');
+        const r = parseInt(clean.substring(0, 2), 16) || 0;
+        const g = parseInt(clean.substring(2, 4), 16) || 0;
+        const b = parseInt(clean.substring(4, 6), 16) || 0;
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function clearCustomThemeVars() {
+        const root = document.documentElement;
+        ['--bg-app', '--bg-surface', '--bg-elevated', '--bg-hover', '--border-subtle', '--border-strong', '--text-primary', '--text-secondary', '--text-muted', '--accent', '--accent-hover', '--accent-soft', '--accent-text'].forEach(v => {
+          root.style.removeProperty(v);
+        });
+      }
+
+      function applyTheme(themeId) {
+        const root = document.documentElement;
+        const custom = state.customThemes.find(t => t.id === themeId);
+        if (custom) {
+          root.setAttribute('data-theme', 'custom');
+          root.style.setProperty('--bg-app', custom.bgApp);
+          root.style.setProperty('--bg-surface', custom.bgSurface);
+          root.style.setProperty('--bg-elevated', `color-mix(in srgb, ${custom.bgSurface} 82%, ${custom.text} 10%)`);
+          root.style.setProperty('--bg-hover', `color-mix(in srgb, ${custom.bgSurface} 70%, ${custom.text} 16%)`);
+          root.style.setProperty('--border-subtle', custom.border);
+          root.style.setProperty('--border-strong', `color-mix(in srgb, ${custom.border} 65%, ${custom.text} 25%)`);
+          root.style.setProperty('--text-primary', custom.text);
+          root.style.setProperty('--text-secondary', `color-mix(in srgb, ${custom.text} 68%, ${custom.bgApp} 32%)`);
+          root.style.setProperty('--text-muted', `color-mix(in srgb, ${custom.text} 45%, ${custom.bgApp} 55%)`);
+          root.style.setProperty('--accent', custom.accent);
+          root.style.setProperty('--accent-hover', `color-mix(in srgb, ${custom.accent} 85%, #000 15%)`);
+          root.style.setProperty('--accent-soft', hexToRgba(custom.accent, 0.18));
+          root.style.setProperty('--accent-text', custom.accentText || custom.accent);
+        } else {
+          clearCustomThemeVars();
+          const valid = BUILTIN_THEMES.some(t => t.id === themeId) ? themeId : 'neutral';
+          root.setAttribute('data-theme', valid);
+        }
+        renderThemeSelect();
+      }
+
+      function renderThemeSelect() {
+        const sel = document.getElementById('themeSelect');
+        const builtinOpts = BUILTIN_THEMES.map(t =>
+          `<option value="${t.id}" style="background:#171a21;color:#f1f5f9;">${escapeHtml(t.name)}</option>`
+        ).join('');
+        const customOpts = state.customThemes.length
+          ? `<optgroup label="Meus Temas">` + state.customThemes.map(t =>
+              `<option value="${t.id}" style="background:#171a21;color:#f1f5f9;">${escapeHtml(t.name)}</option>`
+            ).join('') + `</optgroup>`
+          : '';
+        sel.innerHTML = builtinOpts + customOpts;
+        sel.value = state.settings.theme;
+      }
+
+      function updateThemePreview() {
+        const bgApp = document.getElementById('themeBgApp').value;
+        const bgSurface = document.getElementById('themeBgSurface').value;
+        const border = document.getElementById('themeBorder').value;
+        const text = document.getElementById('themeText').value;
+        const accent = document.getElementById('themeAccent').value;
+        const accentText = document.getElementById('themeAccentText').value;
+
+        const box = document.getElementById('themePreviewBox');
+        box.style.backgroundColor = bgApp;
+        box.style.borderColor = border;
+        box.style.color = text;
+
+        const badge = document.getElementById('prevBadge');
+        badge.style.backgroundColor = hexToRgba(accent, 0.2);
+        badge.style.color = accentText;
+
+        const card = document.getElementById('prevCard');
+        card.style.backgroundColor = bgSurface;
+        card.style.borderColor = border;
+
+        document.getElementById('prevMuted').style.color = hexToRgba(text, 0.6);
+        document.getElementById('prevBtn').style.backgroundColor = accent;
+      }
+
+      function renderCustomThemesList() {
+        const el = document.getElementById('customThemesList');
+        if (state.customThemes.length === 0) {
+          el.innerHTML = `<p class="text-xs py-2" style="color: var(--text-muted);">Nenhum tema customizado salvo ainda.</p>`;
+          return;
+        }
+        el.innerHTML = state.customThemes.map(t => `
+          <div class="elevated px-2.5 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0 border" style="background:${t.accent}; border-color:${t.border};"></span>
+              <span class="text-xs font-medium truncate">${escapeHtml(t.name)}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-apply-theme="${t.id}" class="btn-ghost px-2 py-1 text-[11px]" title="Usar">Usar</button>
+              <button type="button" data-edit-theme="${t.id}" class="btn-ghost px-2 py-1 text-[11px]" title="Editar">✏️</button>
+              <button type="button" data-del-theme="${t.id}" class="btn-danger px-2 py-1 text-[11px]" title="Excluir">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+
+        el.querySelectorAll('[data-apply-theme]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.settings.theme = btn.dataset.applyTheme;
+            applyTheme(state.settings.theme);
+            playSound('click');
+            saveState();
+          });
+        });
+        el.querySelectorAll('[data-edit-theme]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = state.customThemes.find(x => x.id === btn.dataset.editTheme);
+            if (!t) return;
+            document.getElementById('customThemeIdInput').value = t.id;
+            document.getElementById('customThemeNameInput').value = t.name;
+            document.getElementById('themeBgApp').value = t.bgApp;
+            document.getElementById('themeBgSurface').value = t.bgSurface;
+            document.getElementById('themeBorder').value = t.border;
+            document.getElementById('themeText').value = t.text;
+            document.getElementById('themeAccent').value = t.accent;
+            document.getElementById('themeAccentText').value = t.accentText || t.accent;
+            updateThemePreview();
+          });
+        });
+        el.querySelectorAll('[data-del-theme]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = state.customThemes.find(x => x.id === btn.dataset.delTheme);
+            if (!t) return;
+            state.customThemes = state.customThemes.filter(x => x.id !== t.id);
+            if (state.settings.theme === t.id) {
+              state.settings.theme = 'neutral';
+              applyTheme('neutral');
+            }
+            addLog('theme', `Excluiu o tema customizado "${t.name}".`);
+            playSound('delete');
+            saveState();
+            renderCustomThemesList();
+            renderThemeSelect();
+          });
+        });
+      }
+
+      ['themeBgApp', 'themeBgSurface', 'themeBorder', 'themeText', 'themeAccent', 'themeAccentText'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateThemePreview);
+      });
+
+      document.getElementById('openThemeModalBtn').addEventListener('click', () => {
+        updateThemePreview();
+        renderCustomThemesList();
+        openModal('themeModal');
+      });
+
+      document.getElementById('resetThemeFormBtn').addEventListener('click', () => {
+        document.getElementById('customThemeIdInput').value = '';
+        document.getElementById('customThemeNameInput').value = '';
+        document.getElementById('themeBgApp').value = '#12100e';
+        document.getElementById('themeBgSurface').value = '#1c1815';
+        document.getElementById('themeBorder').value = '#382f28';
+        document.getElementById('themeText').value = '#f4ede4';
+        document.getElementById('themeAccent').value = '#d97706';
+        document.getElementById('themeAccentText').value = '#fcd34d';
+        updateThemePreview();
+      });
+
+      document.getElementById('themeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('customThemeIdInput').value;
+        const name = document.getElementById('customThemeNameInput').value.trim();
+        if (!name) return;
+
+        const themeObj = {
+          id: id || uid('theme'),
+          name,
+          bgApp: document.getElementById('themeBgApp').value,
+          bgSurface: document.getElementById('themeBgSurface').value,
+          border: document.getElementById('themeBorder').value,
+          text: document.getElementById('themeText').value,
+          accent: document.getElementById('themeAccent').value,
+          accentText: document.getElementById('themeAccentText').value
+        };
+
+        if (id) {
+          const idx = state.customThemes.findIndex(t => t.id === id);
+          if (idx !== -1) state.customThemes[idx] = themeObj;
+          addLog('theme', `Atualizou o tema customizado "${name}".`);
+        } else {
+          state.customThemes.push(themeObj);
+          addLog('theme', `Criou o tema customizado "${name}".`);
+        }
+
+        state.settings.theme = themeObj.id;
+        applyTheme(themeObj.id);
+        playSound('add');
+        saveState();
+        renderCustomThemesList();
+        showToast(`Tema "${name}" aplicado!`, 'success');
+      });
+
+      // ============================================================
+      // 5. RENDERIZAÇÃO GERAL
+      // ============================================================
+      function renderSoundIcon() {
+        document.getElementById('soundIcon').textContent = state.settings.sound ? '🔊' : '🔇';
+      }
+
+      function renderCoins() {
+        const body = document.getElementById('coinsPanelBody');
+        const chevron = document.getElementById('coinsChevron');
+        const grid = document.getElementById('coinsGrid');
+        const empty = document.getElementById('coinsEmptyState');
+        const totalBadge = document.getElementById('totalWealthBadge');
+
+        if (state.settings.coinsExpanded) {
+          body.classList.remove('hidden');
+          chevron.textContent = '▾';
+        } else {
+          body.classList.add('hidden');
+          chevron.textContent = '▸';
+        }
+
+        const totalWealth = state.coins.reduce((acc, c) => acc + (Number(c.amount) || 0) * (Number(c.value) || 0), 0);
+        totalBadge.textContent = `Patrimônio: ${formatNum(totalWealth)}`;
+
+        if (state.coins.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = state.coins.map(coin => `
+          <div class="elevated p-3 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono-num text-xs font-bold px-1.5 py-0.5 rounded" style="background-color: var(--accent-soft); color: var(--accent-text);">${escapeHtml(coin.symbol)}</span>
+                  <span class="font-semibold text-sm truncate" title="${escapeHtml(coin.name)}">${escapeHtml(coin.name)}</span>
+                </div>
+                <span class="text-[11px] font-mono-num block" style="color: var(--text-muted);">
+                  val. unit.: ${formatNum(coin.value)}
+                </span>
+                ${coin.note ? `<span class="text-[10px] leading-tight block mt-0.5 truncate" style="color: var(--text-secondary);" title="${escapeHtml(coin.note)}">${escapeHtml(coin.note)}</span>` : ''}
+              </div>
+              <button data-edit-coin="${coin.id}" class="btn-ghost px-2 py-1 text-xs shrink-0" title="Editar moeda">✏️</button>
+            </div>
+
+            <div class="flex items-center gap-1">
+              <button data-coin-delta="-10" data-coin-id="${coin.id}" class="btn-ghost px-2 py-1 text-xs font-mono-num">-10</button>
+              <button data-coin-delta="-1" data-coin-id="${coin.id}" class="btn-ghost px-2 py-1 text-xs font-mono-num">-1</button>
+              <input data-coin-input="${coin.id}" type="number" value="${coin.amount}" class="input-field flex-1 min-w-0 text-center text-sm font-mono-num font-bold py-1 px-1" aria-label="Quantidade de ${escapeHtml(coin.name)}" />
+              <button data-coin-delta="1" data-coin-id="${coin.id}" class="btn-ghost px-2 py-1 text-xs font-mono-num">+1</button>
+              <button data-coin-delta="10" data-coin-id="${coin.id}" class="btn-ghost px-2 py-1 text-xs font-mono-num">+10</button>
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('[data-edit-coin]').forEach(btn => {
+          btn.addEventListener('click', () => openCoinModal(btn.dataset.editCoin));
+        });
+        grid.querySelectorAll('[data-coin-delta]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const coin = state.coins.find(c => c.id === btn.dataset.coinId);
+            if (!coin) return;
+            const delta = Number(btn.dataset.coinDelta);
+            coin.amount = (Number(coin.amount) || 0) + delta;
+            addLog('coin', `${delta > 0 ? '+' : ''}${delta} ${coin.symbol} (${coin.name}) → Total: ${coin.amount}`);
+            playSound('coin');
+            saveState();
+            renderCoins();
+          });
+        });
+        grid.querySelectorAll('[data-coin-input]').forEach(input => {
+          input.addEventListener('change', () => {
+            const coin = state.coins.find(c => c.id === input.dataset.coinInput);
+            if (!coin) return;
+            const prev = coin.amount;
+            coin.amount = Number(input.value) || 0;
+            if (prev !== coin.amount) {
+              addLog('coin', `${coin.name} (${coin.symbol}) alterado de ${prev} para ${coin.amount}`);
+              playSound('coin');
+              saveState();
+              renderCoins();
+            }
+          });
+        });
+      }
+
+      function renderTabs() {
+        const tabsEl = document.getElementById('containerTabs');
+        const activeId = state.settings.activeContainerId;
+
+        tabsEl.innerHTML = state.containers.map(c => {
+          const isActive = c.id === activeId;
+          const style = isActive
+            ? `background-color: var(--accent-soft); border: 1px solid var(--accent); color: var(--text-primary);`
+            : `background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary);`;
+          return `
+            <button data-tab-id="${c.id}" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium shrink-0 flex items-center gap-2 transition-all hover:brightness-110" style="${style}">
+              <span class="text-base">${escapeHtml(c.icon || '📦')}</span>
+              <span class="max-w-[160px] truncate">${escapeHtml(c.name)}</span>
+              <span class="font-mono-num text-[11px] px-1.5 py-0.5 rounded-full" style="background-color: rgba(0,0,0,0.22);">${c.items.length}</span>
+            </button>
+          `;
+        }).join('');
+
+        tabsEl.querySelectorAll('[data-tab-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.settings.activeContainerId !== btn.dataset.tabId) {
+              state.settings.activeContainerId = btn.dataset.tabId;
+              playSound('tab');
+              saveState();
+              renderAll();
+            }
+          });
+        });
+      }
+
+      function renderTagFilters() {
+        const bar = document.getElementById('tagFilterBar');
+        if (state.tags.length === 0) {
+          bar.innerHTML = '';
+          return;
+        }
+        const clearBtn = selectedFilterTagIds.size > 0
+          ? `<button id="clearTagFiltersBtn" class="text-xs px-2 py-1 rounded-full btn-ghost">Limpar filtros ✕</button>`
+          : '';
+
+        bar.innerHTML = state.tags.map(tag => {
+          const active = selectedFilterTagIds.has(tag.id);
+          const style = active
+            ? `background-color: ${tag.color}; color: #fff; border: 1px solid ${tag.color};`
+            : `background-color: transparent; color: var(--text-secondary); border: 1px solid ${tag.color}66;`;
+          return `
+            <button data-filter-tag="${tag.id}" class="text-xs font-medium px-2.5 py-1 rounded-full flex items-center gap-1.5 transition-all" style="${style}">
+              <span class="w-2 h-2 rounded-full" style="background-color: ${active ? '#fff' : tag.color};"></span>
+              <span>${escapeHtml(tag.name)}</span>
+            </button>
+          `;
+        }).join('') + clearBtn;
+
+        bar.querySelectorAll('[data-filter-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.filterTag;
+            if (selectedFilterTagIds.has(id)) selectedFilterTagIds.delete(id);
+            else selectedFilterTagIds.add(id);
+            playSound('click');
+            renderTagFilters();
+            renderItems();
+          });
+        });
+
+        const clearEl = document.getElementById('clearTagFiltersBtn');
+        if (clearEl) {
+          clearEl.addEventListener('click', () => {
+            selectedFilterTagIds.clear();
+            playSound('click');
+            renderTagFilters();
+            renderItems();
+          });
+        }
+      }
+
+      function renderContainerHeaderAndWeight() {
+        const c = getActiveContainer();
+        document.getElementById('activeContainerIcon').textContent = c.icon || '📦';
+        document.getElementById('activeContainerName').textContent = c.name;
+
+        const totalUnits = c.items.reduce((acc, i) => acc + (Number(i.quantity) || 0), 0);
+        document.getElementById('activeContainerStats').textContent = `${c.items.length} ${c.items.length === 1 ? 'item distinto' : 'itens distintos'} • ${totalUnits} ${totalUnits === 1 ? 'unidade' : 'unidades'}`;
+
+        const modeBadge = document.getElementById('activeContainerModeBadge');
+        const weightWrapper = document.getElementById('weightBarWrapper');
+
+        if (c.useWeight) {
+          modeBadge.textContent = `Com peso (${c.weightUnit || 'kg'})`;
+          weightWrapper.classList.remove('hidden');
+
+          const totalWeight = c.items.reduce((acc, i) => acc + (Number(i.weight) || 0) * (Number(i.quantity) || 0), 0);
+          const max = Math.max(0.1, Number(c.maxWeight) || 50);
+          const pct = (totalWeight / max) * 100;
+          const clampedPct = Math.min(100, Math.max(0, pct));
+
+          document.getElementById('weightText').textContent = `${formatNum(totalWeight)} / ${formatNum(max)} ${c.weightUnit || 'kg'} (${Math.round(pct)}%)`;
+          const fill = document.getElementById('weightBarFill');
+          fill.style.width = `${clampedPct}%`;
+
+          const warning = document.getElementById('weightWarning');
+          if (pct > 100) {
+            fill.style.backgroundColor = 'var(--danger)';
+            warning.classList.remove('hidden');
+          } else if (pct >= 80) {
+            fill.style.backgroundColor = 'var(--warn)';
+            warning.classList.add('hidden');
+          } else {
+            fill.style.backgroundColor = 'var(--ok)';
+            warning.classList.add('hidden');
+          }
+        } else {
+          modeBadge.textContent = 'Sem limite de carga';
+          weightWrapper.classList.add('hidden');
+        }
+      }
+
+      function renderItems() {
+        const c = getActiveContainer();
+        const listEl = document.getElementById('itemsList');
+        const emptyEl = document.getElementById('itemsEmptyState');
+        const query = document.getElementById('searchInput').value.trim().toLowerCase();
+        const sortBy = document.getElementById('sortSelect').value;
+
+        let filtered = c.items.filter(item => {
+          const matchesText = !query
+            || item.name.toLowerCase().includes(query)
+            || (item.description && item.description.toLowerCase().includes(query));
+          const matchesTags = selectedFilterTagIds.size === 0
+            || [...selectedFilterTagIds].every(tid => (item.tagIds || []).includes(tid));
+          return matchesText && matchesTags;
+        });
+
+        filtered.sort((a, b) => {
+          if (sortBy === 'name') return a.name.localeCompare(b.name, 'pt-BR');
+          if (sortBy === 'qty') return (b.quantity || 0) - (a.quantity || 0);
+          if (sortBy === 'weight') return ((b.weight || 0) * (b.quantity || 0)) - ((a.weight || 0) * (a.quantity || 0));
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        listEl.innerHTML = filtered.map(item => {
+          const tagsHtml = (item.tagIds || []).map(tid => {
+            const t = state.tags.find(x => x.id === tid);
+            if (!t) return '';
+            return `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full" style="background-color: ${t.color}22; color: ${t.color}; border: 1px solid ${t.color}55;">${escapeHtml(t.name)}</span>`;
+          }).join('');
+
+          const totalW = (Number(item.weight) || 0) * (Number(item.quantity) || 0);
+          const weightBadge = c.useWeight
+            ? `<span class="font-mono-num text-[11px] px-2 py-0.5 rounded-md elevated" style="color: var(--text-secondary);" title="Peso unitário: ${formatNum(item.weight)} ${escapeHtml(c.weightUnit)}">⚖️ ${formatNum(totalW)} ${escapeHtml(c.weightUnit)}</span>`
+            : '';
+
+          const descHtml = item.description
+            ? `<p class="text-xs mt-1.5 leading-relaxed whitespace-pre-line" style="color: var(--text-secondary);">${escapeHtml(item.description)}</p>`
+            : '';
+
+          return `
+            <article class="elevated p-3.5 transition-colors hover:border-[var(--border-strong)] animate-in">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-semibold text-sm sm:text-base">${escapeHtml(item.name)}</h3>
+                    ${weightBadge}
+                    ${tagsHtml}
+                  </div>
+                  ${descHtml}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <div class="flex items-center rounded-lg overflow-hidden border" style="border-color: var(--border-subtle); background-color: var(--bg-app);">
+                    <button data-qty-delta="-1" data-item-id="${item.id}" class="px-2.5 py-1.5 text-sm font-bold hover:bg-[var(--bg-hover)] transition-colors" title="Diminuir 1">−</button>
+                    <span class="px-2.5 py-1.5 text-sm font-mono-num font-bold min-w-[2.2rem] text-center">${item.quantity}</span>
+                    <button data-qty-delta="1" data-item-id="${item.id}" class="px-2.5 py-1.5 text-sm font-bold hover:bg-[var(--bg-hover)] transition-colors" title="Aumentar 1">+</button>
+                  </div>
+
+                  <button data-edit-item="${item.id}" class="btn-ghost p-2 text-xs" title="Editar item">✏️</button>
+                  <button data-dup-item="${item.id}" class="btn-ghost p-2 text-xs" title="Duplicar item">⧉</button>
+                  <button data-move-item="${item.id}" class="btn-ghost p-2 text-xs" title="Mover para outra aba" ${state.containers.length < 2 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>⇄</button>
+                  <button data-del-item="${item.id}" class="btn-danger p-2 text-xs" title="Excluir item">🗑️</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-qty-delta]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = c.items.find(i => i.id === btn.dataset.itemId);
+            if (!item) return;
+            const delta = Number(btn.dataset.qtyDelta);
+            const next = Math.max(0, (Number(item.quantity) || 0) + delta);
+            if (next === item.quantity) return;
+            item.quantity = next;
+            addLog('item', `[${c.name}] ${item.name}: quantidade ${delta > 0 ? '+' : ''}${delta} (total: ${next})`);
+            playSound('click');
+            saveState();
+            renderContainerHeaderAndWeight();
+            renderItems();
+          });
+        });
+        listEl.querySelectorAll('[data-edit-item]').forEach(btn => {
+          btn.addEventListener('click', () => openItemModal(btn.dataset.editItem));
+        });
+        listEl.querySelectorAll('[data-dup-item]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = c.items.find(i => i.id === btn.dataset.dupItem);
+            if (!item) return;
+            c.items.unshift({
+              ...item,
+              id: uid('item'),
+              name: `${item.name} (cópia)`,
+              tagIds: [...(item.tagIds || [])],
+              createdAt: Date.now()
+            });
+            addLog('item', `[${c.name}] Duplicou "${item.name}".`);
+            playSound('add');
+            saveState();
+            renderAll();
+          });
+        });
+        listEl.querySelectorAll('[data-move-item]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.containers.length < 2) return;
+            openMoveModal(btn.dataset.moveItem);
+          });
+        });
+        listEl.querySelectorAll('[data-del-item]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = c.items.find(i => i.id === btn.dataset.delItem);
+            if (!item) return;
+            openConfirm('Excluir item', `Remover "${item.name}" da aba "${c.name}"?`, () => {
+              c.items = c.items.filter(i => i.id !== item.id);
+              addLog('item', `[${c.name}] Excluiu "${item.name}" (x${item.quantity}).`);
+              playSound('delete');
+              saveState();
+              renderAll();
+              showToast('Item excluído.');
+            });
+          });
+        });
+      }
+
+      function renderLogBadge() {
+        document.getElementById('logCountBadge').textContent = state.logs.length;
+      }
+
+      function renderLogs() {
+        renderLogBadge();
+        const list = document.getElementById('logList');
+        const q = document.getElementById('logSearchInput').value.trim().toLowerCase();
+        const typeFilter = document.getElementById('logTypeFilter').value;
+
+        const filtered = state.logs.filter(l => {
+          const okType = typeFilter === 'all' || l.type === typeFilter;
+          const okText = !q || l.message.toLowerCase().includes(q);
+          return okType && okText;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<p class="text-xs text-center py-8" style="color: var(--text-muted);">Nenhum registro encontrado.</p>`;
+          return;
+        }
+
+        const icons = { item: '📦', coin: '💰', container: '🗂️', theme: '🎨', system: '⚙️' };
+        list.innerHTML = filtered.map(l => `
+          <div class="elevated p-2.5 text-xs space-y-1">
+            <div class="flex items-center justify-between" style="color: var(--text-muted);">
+              <span class="font-medium">${icons[l.type] || '•'} ${escapeHtml(l.type.toUpperCase())}</span>
+              <span class="font-mono-num">${formatTime(l.timestamp)}</span>
+            </div>
+            <p class="leading-snug" style="color: var(--text-primary);">${escapeHtml(l.message)}</p>
+          </div>
+        `).join('');
+      }
+
+      function renderAll() {
+        applyTheme(state.settings.theme);
+        renderSoundIcon();
+        renderCoins();
+        renderTabs();
+        renderContainerHeaderAndWeight();
+        renderTagFilters();
+        renderItems();
+        renderLogs();
+      }
+
+      // ============================================================
+      // 6. MODAIS: ITENS, ABAS, MOEDAS, MOVER, TAGS
+      // ============================================================
+      function renderItemModalTags() {
+        const list = document.getElementById('itemModalTagsList');
+        if (state.tags.length === 0) {
+          list.innerHTML = `<span class="text-xs" style="color: var(--text-muted);">Nenhuma tag criada ainda.</span>`;
+          return;
+        }
+        list.innerHTML = state.tags.map(t => {
+          const active = itemModalSelectedTags.has(t.id);
+          const style = active
+            ? `background-color: ${t.color}; color: #fff; border: 1px solid ${t.color};`
+            : `background-color: transparent; color: var(--text-secondary); border: 1px solid ${t.color}66;`;
+          return `<button type="button" data-modal-tag="${t.id}" class="text-xs font-medium px-2.5 py-1 rounded-full transition-all" style="${style}">${escapeHtml(t.name)}</button>`;
+        }).join('');
+
+        list.querySelectorAll('[data-modal-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.modalTag;
+            if (itemModalSelectedTags.has(id)) itemModalSelectedTags.delete(id);
+            else itemModalSelectedTags.add(id);
+            playSound('click');
+            renderItemModalTags();
+          });
+        });
+      }
+
+      function openItemModal(itemId = null) {
+        const c = getActiveContainer();
+        document.getElementById('itemWeightUnitLabel').textContent = c.weightUnit || 'kg';
+        document.getElementById('itemWeightField').style.display = c.useWeight ? 'block' : 'none';
+
+        if (itemId) {
+          const item = c.items.find(i => i.id === itemId);
+          if (!item) return;
+          document.getElementById('itemModalTitle').textContent = 'Editar Item';
+          document.getElementById('itemIdInput').value = item.id;
+          document.getElementById('itemNameInput').value = item.name;
+          document.getElementById('itemQtyInput').value = item.quantity;
+          document.getElementById('itemWeightInput').value = item.weight || 0;
+          document.getElementById('itemDescInput').value = item.description || '';
+          itemModalSelectedTags = new Set(item.tagIds || []);
+        } else {
+          document.getElementById('itemModalTitle').textContent = 'Novo Item';
+          document.getElementById('itemIdInput').value = '';
+          document.getElementById('itemNameInput').value = '';
+          document.getElementById('itemQtyInput').value = 1;
+          document.getElementById('itemWeightInput').value = 0;
+          document.getElementById('itemDescInput').value = '';
+          itemModalSelectedTags = new Set();
+        }
+        renderItemModalTags();
+        openModal('itemModal');
+        setTimeout(() => document.getElementById('itemNameInput').focus(), 60);
+      }
+
+      document.getElementById('quickAddTagBtn').addEventListener('click', () => {
+        const nameInput = document.getElementById('quickTagName');
+        const color = document.getElementById('quickTagColor').value;
+        const name = nameInput.value.trim();
+        if (!name) return;
+        const newTag = { id: uid('tag'), name, color };
+        state.tags.push(newTag);
+        itemModalSelectedTags.add(newTag.id);
+        nameInput.value = '';
+        playSound('add');
+        saveState();
+        renderItemModalTags();
+        renderTagFilters();
+      });
+
+      document.getElementById('itemForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const c = getActiveContainer();
+        const id = document.getElementById('itemIdInput').value;
+        const name = document.getElementById('itemNameInput').value.trim();
+        if (!name) return;
+        const quantity = Math.max(0, Number(document.getElementById('itemQtyInput').value) || 0);
+        const weight = Math.max(0, Number(document.getElementById('itemWeightInput').value) || 0);
+        const description = document.getElementById('itemDescInput').value.trim();
+        const tagIds = [...itemModalSelectedTags];
+
+        if (id) {
+          const item = c.items.find(i => i.id === id);
+          if (item) {
+            Object.assign(item, { name, quantity, weight, description, tagIds });
+            addLog('item', `[${c.name}] Editou "${name}" (x${quantity}).`);
+          }
+        } else {
+          c.items.unshift({ id: uid('item'), name, quantity, weight, description, tagIds, createdAt: Date.now() });
+          addLog('item', `[${c.name}] Adicionou "${name}" (x${quantity}).`);
+        }
+
+        playSound('add');
+        saveState();
+        closeModal('itemModal');
+        renderAll();
+      });
+
+      function toggleWeightOptionsUI() {
+        const checked = document.getElementById('containerUseWeightInput').checked;
+        document.getElementById('containerWeightOptions').style.display = checked ? 'grid' : 'none';
+      }
+      document.getElementById('containerUseWeightInput').addEventListener('change', toggleWeightOptionsUI);
+
+      document.querySelectorAll('.emoji-pick').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('containerIconInput').value = btn.textContent.trim();
+          playSound('click');
+        });
+      });
+
+      function openContainerModal(containerId = null) {
+        const delBtn = document.getElementById('deleteContainerBtn');
+        if (containerId) {
+          const c = state.containers.find(x => x.id === containerId);
+          if (!c) return;
+          document.getElementById('containerModalTitle').textContent = 'Configurar Aba';
+          document.getElementById('containerIdInput').value = c.id;
+          document.getElementById('containerIconInput').value = c.icon || '📦';
+          document.getElementById('containerNameInput').value = c.name;
+          document.getElementById('containerUseWeightInput').checked = !!c.useWeight;
+          document.getElementById('containerMaxWeightInput').value = c.maxWeight || 50;
+          document.getElementById('containerWeightUnitInput').value = c.weightUnit || 'kg';
+          delBtn.classList.toggle('hidden', state.containers.length <= 1);
+        } else {
+          document.getElementById('containerModalTitle').textContent = 'Nova Aba';
+          document.getElementById('containerIdInput').value = '';
+          document.getElementById('containerIconInput').value = '📦';
+          document.getElementById('containerNameInput').value = '';
+          document.getElementById('containerUseWeightInput').checked = false;
+          document.getElementById('containerMaxWeightInput').value = 50;
+          document.getElementById('containerWeightUnitInput').value = 'kg';
+          delBtn.classList.add('hidden');
+        }
+        toggleWeightOptionsUI();
+        openModal('containerModal');
+      }
+
+      document.getElementById('containerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('containerIdInput').value;
+        const name = document.getElementById('containerNameInput').value.trim();
+        if (!name) return;
+        const icon = document.getElementById('containerIconInput').value.trim() || '📦';
+        const useWeight = document.getElementById('containerUseWeightInput').checked;
+        const maxWeight = Math.max(0.1, Number(document.getElementById('containerMaxWeightInput').value) || 50);
+        const weightUnit = document.getElementById('containerWeightUnitInput').value.trim() || 'kg';
+
+        if (id) {
+          const c = state.containers.find(x => x.id === id);
+          if (c) {
+            Object.assign(c, { name, icon, useWeight, maxWeight, weightUnit });
+            addLog('container', `Atualizou a aba "${name}".`);
+          }
+        } else {
+          const newC = { id: uid('cont'), name, icon, useWeight, maxWeight, weightUnit, items: [] };
+          state.containers.push(newC);
+          state.settings.activeContainerId = newC.id;
+          addLog('container', `Criou a aba "${name}".`);
+        }
+        playSound('add');
+        saveState();
+        closeModal('containerModal');
+        renderAll();
+      });
+
+      document.getElementById('deleteContainerBtn').addEventListener('click', () => {
+        if (state.containers.length <= 1) return;
+        const id = document.getElementById('containerIdInput').value;
+        const c = state.containers.find(x => x.id === id);
+        if (!c) return;
+        closeModal('containerModal');
+        openConfirm('Excluir aba', `Excluir "${c.name}" e todos os seus ${c.items.length} itens?`, () => {
+          state.containers = state.containers.filter(x => x.id !== id);
+          if (state.settings.activeContainerId === id) {
+            state.settings.activeContainerId = state.containers[0].id;
+          }
+          addLog('container', `Excluiu a aba "${c.name}".`);
+          playSound('delete');
+          saveState();
+          renderAll();
+          showToast('Aba excluída.');
+        });
+      });
+
+      // Moeda com Arquétipos
+      document.getElementById('coinArchetypeSelect').addEventListener('change', (e) => {
+        const key = e.target.value;
+        const descEl = document.getElementById('coinArchetypeDesc');
+        if (!key || !COIN_ARCHETYPES[key]) {
+          descEl.classList.add('hidden');
+          descEl.textContent = '';
+          return;
+        }
+        const arch = COIN_ARCHETYPES[key];
+        descEl.textContent = arch.desc;
+        descEl.classList.remove('hidden');
+        document.getElementById('coinNameInput').value = arch.name;
+        document.getElementById('coinSymbolInput').value = arch.symbol;
+        document.getElementById('coinValueInput').value = arch.value;
+        document.getElementById('coinNoteInput').value = arch.note;
+        playSound('click');
+      });
+
+      function openCoinModal(coinId = null) {
+        const delBtn = document.getElementById('deleteCoinBtn');
+        const archSel = document.getElementById('coinArchetypeSelect');
+        const archDesc = document.getElementById('coinArchetypeDesc');
+        archSel.value = '';
+        archDesc.classList.add('hidden');
+        archDesc.textContent = '';
+
+        if (coinId) {
+          const coin = state.coins.find(c => c.id === coinId);
+          if (!coin) return;
+          document.getElementById('coinModalTitle').textContent = 'Editar Moeda';
+          document.getElementById('coinIdInput').value = coin.id;
+          document.getElementById('coinNameInput').value = coin.name;
+          document.getElementById('coinSymbolInput').value = coin.symbol;
+          document.getElementById('coinAmountInput').value = coin.amount;
+          document.getElementById('coinValueInput').value = coin.value;
+          document.getElementById('coinNoteInput').value = coin.note || '';
+          delBtn.classList.remove('hidden');
+        } else {
+          document.getElementById('coinModalTitle').textContent = 'Nova Moeda';
+          document.getElementById('coinIdInput').value = '';
+          document.getElementById('coinNameInput').value = '';
+          document.getElementById('coinSymbolInput').value = '';
+          document.getElementById('coinAmountInput').value = 0;
+          document.getElementById('coinValueInput').value = 1;
+          document.getElementById('coinNoteInput').value = '';
+          delBtn.classList.add('hidden');
+        }
+        openModal('coinModal');
+      }
+
+      document.getElementById('coinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('coinIdInput').value;
+        const name = document.getElementById('coinNameInput').value.trim();
+        const symbol = document.getElementById('coinSymbolInput').value.trim();
+        if (!name || !symbol) return;
+        const amount = Number(document.getElementById('coinAmountInput').value) || 0;
+        const value = Math.max(0, Number(document.getElementById('coinValueInput').value) || 0);
+        const note = document.getElementById('coinNoteInput').value.trim();
+
+        if (id) {
+          const coin = state.coins.find(c => c.id === id);
+          if (coin) {
+            Object.assign(coin, { name, symbol, amount, value, note });
+            addLog('coin', `Editou moeda "${name}" (${symbol}): ${amount}`);
+          }
+        } else {
+          state.coins.push({ id: uid('coin'), name, symbol, amount, value, note });
+          addLog('coin', `Adicionou moeda "${name}" (${symbol}) com ${amount}.`);
+        }
+        playSound('coin');
+        saveState();
+        closeModal('coinModal');
+        renderCoins();
+      });
+
+      document.getElementById('deleteCoinBtn').addEventListener('click', () => {
+        const id = document.getElementById('coinIdInput').value;
+        const coin = state.coins.find(c => c.id === id);
+        if (!coin) return;
+        closeModal('coinModal');
+        openConfirm('Excluir moeda', `Remover "${coin.name} (${coin.symbol})"?`, () => {
+          state.coins = state.coins.filter(c => c.id !== id);
+          addLog('coin', `Removeu a moeda "${coin.name}" (${coin.symbol}).`);
+          playSound('delete');
+          saveState();
+          renderCoins();
+        });
+      });
+
+      function openMoveModal(itemId) {
+        const c = getActiveContainer();
+        const item = c.items.find(i => i.id === itemId);
+        if (!item) return;
+        movingItemId = itemId;
+        document.getElementById('moveItemName').textContent = item.name;
+        const select = document.getElementById('moveTargetSelect');
+        select.innerHTML = state.containers
+          .filter(x => x.id !== c.id)
+          .map(x => `<option value="${x.id}">${escapeHtml(x.icon)} ${escapeHtml(x.name)}</option>`)
+          .join('');
+        openModal('moveItemModal');
+      }
+
+      document.getElementById('confirmMoveItemBtn').addEventListener('click', () => {
+        const source = getActiveContainer();
+        const targetId = document.getElementById('moveTargetSelect').value;
+        const target = state.containers.find(x => x.id === targetId);
+        if (!target || !movingItemId) return;
+        const idx = source.items.findIndex(i => i.id === movingItemId);
+        if (idx === -1) return;
+        const [item] = source.items.splice(idx, 1);
+        target.items.unshift(item);
+        addLog('item', `Moveu "${item.name}" de [${source.name}] para [${target.name}].`);
+        playSound('tab');
+        movingItemId = null;
+        saveState();
+        closeModal('moveItemModal');
+        renderAll();
+        showToast(`Movido para ${target.name}`, 'success');
+      });
+
+      function renderManageTagsList() {
+        const el = document.getElementById('manageTagsList');
+        if (state.tags.length === 0) {
+          el.innerHTML = `<p class="text-xs text-center py-4" style="color: var(--text-muted);">Nenhuma tag cadastrada.</p>`;
+          return;
+        }
+        el.innerHTML = state.tags.map(t => `
+          <div class="elevated px-3 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: ${t.color};"></span>
+              <span class="text-sm font-medium truncate">${escapeHtml(t.name)}</span>
+            </div>
+            <button data-del-tag="${t.id}" class="btn-danger px-2 py-1 text-xs">Excluir</button>
+          </div>
+        `).join('');
+
+        el.querySelectorAll('[data-del-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delTag;
+            state.tags = state.tags.filter(t => t.id !== id);
+            selectedFilterTagIds.delete(id);
+            state.containers.forEach(c => c.items.forEach(i => {
+              i.tagIds = (i.tagIds || []).filter(tid => tid !== id);
+            }));
+            playSound('delete');
+            saveState();
+            renderManageTagsList();
+            renderTagFilters();
+            renderItems();
+          });
+        });
+      }
+
+      document.getElementById('createTagForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('newTagNameInput');
+        const color = document.getElementById('newTagColorInput').value;
+        const name = nameInput.value.trim();
+        if (!name) return;
+        state.tags.push({ id: uid('tag'), name, color });
+        nameInput.value = '';
+        playSound('add');
+        saveState();
+        renderManageTagsList();
+        renderTagFilters();
+      });
+
+      // ============================================================
+      // 7. EVENTOS GLOBAIS
+      // ============================================================
+      document.getElementById('themeSelect').addEventListener('change', (e) => {
+        state.settings.theme = e.target.value;
+        applyTheme(e.target.value);
+        playSound('click');
+        saveState();
+      });
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.settings.sound = !state.settings.sound;
+        renderSoundIcon();
+        saveState();
+        if (state.settings.sound) playSound('click');
+      });
+
+      document.getElementById('coinsToggleHeader').addEventListener('click', () => {
+        state.settings.coinsExpanded = !state.settings.coinsExpanded;
+        saveState();
+        renderCoins();
+      });
+
+      document.getElementById('coinPresetSelect').addEventListener('change', (e) => {
+        const preset = e.target.value;
+        e.target.value = '';
+        if (!preset) return;
+
+        openConfirm('Aplicar preset de moedas', 'Isso substituirá a lista atual de moedas. Deseja continuar?', () => {
+          if (preset === 'medieval') {
+            state.coins = [
+              { id: uid('coin'), name: 'Peças de Ouro', symbol: 'PO', amount: 0, value: 1, note: '1 PO = 10 PP' },
+              { id: uid('coin'), name: 'Peças de Prata', symbol: 'PP', amount: 0, value: 0.1, note: '10 PP = 1 PO' },
+              { id: uid('coin'), name: 'Peças de Cobre', symbol: 'PC', amount: 0, value: 0.01, note: '100 PC = 1 PO' }
+            ];
+          } else if (preset === 'darksun') {
+            state.coins = [
+              { id: uid('coin'), name: 'Peça de Cerâmica', symbol: 'PCr', amount: 0, value: 10, note: 'Peça inteira e intacta' },
+              { id: uid('coin'), name: 'Caco de Cerâmica', symbol: 'CC', amount: 0, value: 1, note: 'Caco médio comum' },
+              { id: uid('coin'), name: 'Fragmento de Cerâmica', symbol: 'FC', amount: 0, value: 0.1, note: 'Pedaço pequeno' }
+            ];
+          } else if (preset === 'cyberpunk') {
+            state.coins = [
+              { id: uid('coin'), name: 'Eurodólar (Eddie)', symbol: 'eb', amount: 0, value: 1, note: 'Crédito digital' }
+            ];
+          } else if (preset === 'modern') {
+            state.coins = [
+              { id: uid('coin'), name: 'Reais', symbol: 'R$', amount: 0, value: 1, note: 'Moeda corrente' },
+              { id: uid('coin'), name: 'Dólares', symbol: 'USD', amount: 0, value: 5, note: 'Câmbio base' }
+            ];
+          } else if (preset === 'scifi') {
+            state.coins = [
+              { id: uid('coin'), name: 'Créditos Galácticos', symbol: '₵', amount: 0, value: 1, note: 'Padrão interestelar' }
+            ];
+          } else {
+            state.coins = [];
+          }
+          addLog('coin', `Preset de moedas aplicado: ${preset}.`);
+          playSound('coin');
+          saveState();
+          renderCoins();
+        });
+      });
+
+      document.getElementById('addCoinBtn').addEventListener('click', () => openCoinModal());
+      document.getElementById('addContainerBtn').addEventListener('click', () => openContainerModal());
+      document.getElementById('editContainerBtn').addEventListener('click', () => openContainerModal(getActiveContainer().id));
+      document.getElementById('addItemBtn').addEventListener('click', () => openItemModal());
+      document.getElementById('emptyAddItemBtn').addEventListener('click', () => openItemModal());
+      document.getElementById('manageTagsBtn').addEventListener('click', () => {
+        renderManageTagsList();
+        openModal('tagsModal');
+      });
+
+      document.getElementById('searchInput').addEventListener('input', renderItems);
+      document.getElementById('sortSelect').addEventListener('change', renderItems);
+
+      // Log Drawer
+      function openLogDrawer() {
+        renderLogs();
+        document.getElementById('logBackdrop').classList.remove('hidden');
+        document.getElementById('logDrawer').classList.remove('closed');
+      }
+      function closeLogDrawer() {
+        document.getElementById('logBackdrop').classList.add('hidden');
+        document.getElementById('logDrawer').classList.add('closed');
+      }
+      document.getElementById('openLogBtn').addEventListener('click', openLogDrawer);
+      document.getElementById('closeLogBtn').addEventListener('click', closeLogDrawer);
+      document.getElementById('logBackdrop').addEventListener('click', closeLogDrawer);
+      document.getElementById('logSearchInput').addEventListener('input', renderLogs);
+      document.getElementById('logTypeFilter').addEventListener('change', renderLogs);
+      document.getElementById('clearLogBtn').addEventListener('click', () => {
+        openConfirm('Limpar histórico', 'Tem certeza que deseja apagar todo o log de alterações?', () => {
+          state.logs = [];
+          playSound('delete');
+          saveState();
+          renderLogs();
+        });
+      });
+
+      // Exportar JSON
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const dateStr = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = `inventario-incrivel-${dateStr}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          playSound('add');
+          showToast('Backup JSON exportado!', 'success');
+        } catch (err) {
+          showToast('Erro ao exportar JSON.', 'error');
+        }
+      });
+
+      // Importar JSON
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.containers) || parsed.containers.length === 0) {
+              throw new Error('Formato inválido');
+            }
+            openConfirm('Importar JSON', 'Isso substituirá os dados atuais pelo conteúdo do arquivo. Continuar?', () => {
+              state = parsed;
+              state.settings = Object.assign({ theme: 'neutral', sound: true, activeContainerId: state.containers[0].id, coinsExpanded: true }, state.settings);
+              state.customThemes = Array.isArray(state.customThemes) ? state.customThemes : [];
+              state.tags = Array.isArray(state.tags) ? state.tags : [];
+              state.coins = Array.isArray(state.coins) ? state.coins : [];
+              state.logs = Array.isArray(state.logs) ? state.logs : [];
+              addLog('system', `Dados importados de "${file.name}".`);
+              saveState();
+              renderAll();
+              playSound('add');
+              showToast('Backup importado com sucesso!', 'success');
+            });
+          } catch (err) {
+            showToast('Arquivo JSON inválido.', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Copiar Resumo (Markdown)
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const lines = ['# Inventário Incrível', ''];
+
+        if (state.coins.length > 0) {
+          lines.push('## Moedas');
+          state.coins.forEach(c => lines.push(`- **${c.name}**: ${c.amount} ${c.symbol}${c.note ? ` _(${c.note})_` : ''}`));
+          lines.push('');
+        }
+
+        state.containers.forEach(c => {
+          lines.push(`## ${c.icon || '📦'} ${c.name}`);
+          if (c.useWeight) {
+            const tw = c.items.reduce((acc, i) => acc + (Number(i.weight) || 0) * (Number(i.quantity) || 0), 0);
+            lines.push(`_Carga: ${formatNum(tw)} / ${formatNum(c.maxWeight)} ${c.weightUnit}_`);
+          }
+          if (c.items.length === 0) {
+            lines.push('- *(vazio)*');
+          } else {
+            c.items.forEach(i => {
+              const tNames = (i.tagIds || []).map(tid => state.tags.find(t => t.id === tid)?.name).filter(Boolean);
+              const tagTxt = tNames.length ? ` [${tNames.join(', ')}]` : '';
+              lines.push(`- **${i.quantity}x ${i.name}**${tagTxt}${i.description ? ` — ${i.description.replace(/\n/g, ' ')}` : ''}`);
+            });
+          }
+          lines.push('');
+        });
+
+        const text = lines.join('\n');
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          playSound('click');
+          showToast('Resumo copiado (Markdown)!', 'success');
+        } catch (err) {
+          showToast('Não foi possível copiar.', 'error');
+        }
+        ta.remove();
+      });
+
+      // Inicialização
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
